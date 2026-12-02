@@ -90,3 +90,10 @@ gh release create v1.0.0 publish\installer\LocalWebGamePlayer-Setup-1.0.0.exe pu
 - `src/LocalWebGamePlayer` — WinUI 3 화면, 기본 브라우저 실행
 - `src/LocalWebGamePlayer.Core` — 경로 해석, 웹서버(Kestrel), 탭 닫힘 감지
 - `tests/LocalWebGamePlayer.Core.Tests` — Core 테스트
+
+## 라이선스
+
+이 저장소의 내용은 [CC0 1.0](LICENSE)으로 공개합니다. 코드는 Anthropic의 Claude로 작성했습니다.
+
+배포하는 exe와 Setup에 함께 들어 있는 .NET, ASP.NET Core, Windows App SDK 등은 CC0 대상이 아니며
+각자의 라이선스를 따릅니다.
