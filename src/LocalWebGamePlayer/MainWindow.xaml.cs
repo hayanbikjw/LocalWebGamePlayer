@@ -24,7 +24,7 @@ public sealed partial class MainWindow : Window
 
         _initialPath = initialPath;
         Title = AppTitle;
-        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico"));
         AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
         ResizeInLogicalPixels(600, 440);
 

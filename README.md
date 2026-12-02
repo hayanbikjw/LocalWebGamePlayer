@@ -59,4 +59,3 @@ dotnet test tests\LocalWebGamePlayer.Core.Tests
 - `src/LocalWebGamePlayer` — WinUI 3 화면, 기본 브라우저 실행
 - `src/LocalWebGamePlayer.Core` — 경로 해석, 웹서버(Kestrel), 탭 닫힘 감지
 - `tests/LocalWebGamePlayer.Core.Tests` — Core 테스트
-- `tools/make-icon.ps1` — 앱 아이콘(`src/LocalWebGamePlayer/Assets/AppIcon.ico`) 생성. 색이나 모양을 바꾼 뒤 다시 실행합니다.
