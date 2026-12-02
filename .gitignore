@@ -3,3 +3,5 @@ obj/
 publish/
 .vs/
 *.user
+# 코드 서명 인증서
+*.pfx

@@ -4,10 +4,15 @@ namespace LocalWebGamePlayer;
 
 public partial class App : Application
 {
+    // 설치·제거 프로그램이 실행 중인 앱을 알아볼 수 있게 앱이 끝날 때까지 들고 있는다.
+    // 이름은 installer의 AppMutex와 같아야 한다.
+    private readonly Mutex _runningMarker;
+
     private Window? _window;
 
     public App()
     {
+        _runningMarker = new Mutex(false, "LocalWebGamePlayer.Running");
         InitializeComponent();
     }
 

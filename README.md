@@ -47,6 +47,37 @@ dotnet test tests\LocalWebGamePlayer.Core.Tests
 포함하고 있어 따로 설치할 필요가 없습니다. ARM64용은 `.\publish.ps1 win-arm64`로 만듭니다.
 처음 실행할 때는 내부 파일(약 63MB)을 `%TEMP%\.net`에 풀기 때문에 시작이 조금 느립니다.
 
+### 설치 프로그램
+
+[Inno Setup 6](https://jrsoftware.org/isinfo.php)이 필요합니다.
+
+```powershell
+winget install --id JRSoftware.InnoSetup --exact
+```
+
+```powershell
+.\installer.ps1
+```
+
+앱을 게시한 뒤 `publish\installer\LocalWebGamePlayer-Setup-<버전>.exe`(약 29MB, x64)를 만듭니다.
+
+- 기본은 관리자 권한 없이 현재 사용자에게 설치하며, 설치할 때 모든 사용자를 선택할 수 있습니다.
+- 시작 메뉴 바로 가기를 만들고, 바탕 화면 바로 가기는 선택 사항입니다.
+- 앱이 실행 중이면 설치와 제거를 진행하지 않습니다.
+- 제거하면 `%TEMP%\.net\LocalWebGamePlayer`의 임시 파일도 지웁니다.
+- 버전은 `LocalWebGamePlayer.csproj`의 `<Version>`에서 바꿉니다. 설치 스크립트는 `installer\LocalWebGamePlayer.iss`입니다.
+
+### GitHub Release
+
+빌드 결과물(`publish/`)은 저장소에 올리지 않고 Release에 첨부합니다. `.\installer.ps1`을 실행하면
+Setup과 portable exe가 모두 만들어집니다. 아래는 GitHub CLI를 쓰는 예이며, 버전은 맞게 바꿉니다.
+
+```powershell
+gh release create v1.0.0 publish\installer\LocalWebGamePlayer-Setup-1.0.0.exe publish\win-x64\LocalWebGamePlayer.exe --title "v1.0.0"
+```
+
+코드 서명을 추가하더라도 인증서(`.pfx`)와 비밀번호는 저장소에 넣지 않습니다.
+
 ### 배포본 크기
 
 - 게시할 때 쓰지 않는 코드를 잘라냅니다(`PublishTrimmed`). 리플렉션에 의존하는 라이브러리를 추가하면
